@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Save'N'Spend</title>
+<meta name="theme-color" content="#0A6F66">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Save'N'Spend">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="splash" id="splash" role="img" aria-label="Save'N'Spend. Pay, Save and Spend!"><div class="coin" aria-hidden="true">₹</div><h1 aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">a</span><span style="--i:2">v</span><span style="--i:3">e</span><span style="--i:4">'</span><span style="--i:5">N</span><span style="--i:6">'</span><span style="--i:7">S</span><span style="--i:8">p</span><span style="--i:9">e</span><span style="--i:10">n</span><span style="--i:11">d</span></h1><div class="tag" aria-hidden="true"><span style="--i:0">Pay,</span><span style="--i:1">Save</span><span style="--i:2">&amp; Spend!</span></div></div>
+<div class="app" hidden>
+  <div class="top"><h1>Save'N'Spend</h1><span class="small muted">Pay, Save &amp; Spend!</span></div>
+  <section id="v-home" aria-label="Home"></section>
+  <section id="v-activity" aria-label="Activity" hidden></section>
+  <section id="v-pay" aria-label="Pay" hidden></section>
+  <section id="v-scan" aria-label="Scan to pay" hidden></section>
+  <section id="v-savings" aria-label="Savings" hidden></section>
+  <section id="v-bills" aria-label="Bills" hidden></section>
+  <section id="v-recon" aria-label="Daily check" hidden></section>
+  <section id="v-profile" aria-label="Profile" hidden></section>
+</div>
+<div class="app" id="onboard" hidden></div>
+<div class="authscreen" id="auth" hidden></div>
+
+<nav aria-label="Main" hidden><div class="in">
+  <button class="tab" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
+  <button class="tab pay" data-tab="pay" aria-label="Pay"><span class="disc"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Pay</button>
+  <button class="tab" data-tab="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</button>
+</div></nav>
+
+<div class="scrim" id="pin" hidden>
+  <form class="dlg" id="pin-form" role="dialog" aria-modal="true" aria-labelledby="pin-t" autocomplete="off">
+    <h2 id="pin-t">Enter your PIN</h2>
+    <div class="small muted" style="margin-bottom:14px">Your balance stays hidden until you confirm it is you.</div>
+    <div id="pin-in-wrap"></div>
+    <p class="err" id="pin-msg" role="alert"></p>
+    <div class="btnrow"><button class="btn" type="submit" style="flex:1">Continue</button><button class="btn ghost" type="button" id="pin-x">Cancel</button></div>
+  </form>
+</div>
+<input id="qr-in" class="sr" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
+<input id="restore-in" class="sr" type="file" accept="application/json,.json" tabindex="-1" aria-hidden="true">
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" async></script>
+<script src="app.js"></script>
+<script src="features.js"></script>
+</body>
+</html>
